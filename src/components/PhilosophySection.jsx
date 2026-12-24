@@ -1,7 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
-import codeImg from "../assets/TNfarmimg.jpg";
+import farmImage from "../assets/TNfarmimg.jpg";
 import { checklistItems } from "../constants";
-const Workflow = () => {
+const PhilosophySection = () => {
   return (
     <div id="philosophy" className="mt-20 px-4 py-10">
         <h2 className="text-2xl sm:text-5xl lg:text-6xl text-center mt-6 tracking-wide">Our Commitment to
@@ -9,7 +9,7 @@ const Workflow = () => {
         </h2>
         <div className="flex flex-col lg:flex-row justify-center gap-6 lg:gap-8 mt-10 lg:mt-16">
             <div className="w-full lg:w-1/2">
-                <img src={codeImg} alt="farmimg" className="w-full h-auto rounded-lg" />
+                <img src={farmImage} alt="farmimg" className="w-full h-auto rounded-lg" />
             </div>
             <div className="w-full lg:w-1/2 lg:pt-12">
                 {checklistItems.map((item, index) => (
@@ -29,4 +29,4 @@ const Workflow = () => {
   );
 };
 
-export default Workflow
+export default PhilosophySection

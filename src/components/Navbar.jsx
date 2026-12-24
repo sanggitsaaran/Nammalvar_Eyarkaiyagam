@@ -1,13 +1,11 @@
 import {Menu, X, ShoppingCart} from  "lucide-react";
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import logo from "../assets/logo.jpg";
+import { Link, useNavigate } from 'react-router-dom';
 import { navItems } from "../constants";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/cart";
 
 const Navbar = () => {
     const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-    const location = useLocation();
     const navigate = useNavigate();
     const { getTotalItems } = useCart();
     const cartCount = getTotalItems();
@@ -18,24 +16,7 @@ const Navbar = () => {
 
     // Handle navigation for hash links
     const handleNavigation = (href) => {
-      if (href.startsWith('#')) {
-        // If on products page, navigate to home first, then scroll
-        if (location.pathname !== '/') {
-          navigate('/' + href);
-          setTimeout(() => {
-            const element = document.querySelector(href);
-            element?.scrollIntoView({ behavior: 'smooth' });
-          }, 100);
-        } else {
-          // Already on home, just scroll
-          const element = document.querySelector(href);
-          element?.scrollIntoView({ behavior: 'smooth' });
-        }
-      } else if (href.startsWith('/')) {
-        navigate(href);
-      } else {
-        window.location.href = href;
-      }
+      navigate(href.startsWith("#") ? "/" + href : href);
       setMobileDrawerOpen(false);
     };
 
@@ -45,7 +26,7 @@ const Navbar = () => {
             <div className="flex justify-between items-center gap-2 sm:gap-4">
                 <div className="flex items-center flex-shrink-0 min-w-0">
                     <Link to="/" className="flex items-center gap-1 sm:gap-2 min-w-0"> {/* Link for logo */}
-                      <img className="h-8 sm:h-10 w-8 sm:w-10 flex-shrink-0" src={logo} alt="Nammalvar Eyarkaiyagam Logo" />
+                      <img className="h-8 sm:h-10 w-8 sm:w-10 flex-shrink-0" src="/logo.jpg" alt="Nammalvar Eyarkaiyagam Logo" />
                       <span className="text-xs sm:text-sm lg:text-xl tracking-tight truncate">Nammalvar Eyarkaiyagam</span>
                     </Link>
                 </div>
@@ -65,7 +46,7 @@ const Navbar = () => {
                   <a href="tel:+917845980054" className="py-2 px-2 sm:px-3 border border-neutral-600 rounded-md hover:border-green-500 transition-colors text-xs sm:text-sm whitespace-nowrap">
                     Call to Order
                   </a>
-                  <Link to="/cart" className="relative py-2 px-2 sm:px-3 rounded-md hover:bg-neutral-700 transition-colors flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                  <Link to="/cart" aria-label="Shopping cart" className="relative py-2 px-2 sm:px-3 rounded-md hover:bg-neutral-700 transition-colors flex items-center gap-1 sm:gap-2 flex-shrink-0">
                     <ShoppingCart size={18} className="sm:w-5 sm:h-5" />
                     {cartCount > 0 && (
                       <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
@@ -75,7 +56,7 @@ const Navbar = () => {
                   </Link>
                 </div>
                 <div className="flex lg:hidden items-center gap-2 sm:gap-3">
-                  <Link to="/cart" className="relative p-2 rounded-md hover:bg-neutral-700 transition-colors flex items-center gap-2">
+                  <Link to="/cart" aria-label="Shopping cart" className="relative p-2 rounded-md hover:bg-neutral-700 transition-colors flex items-center gap-2">
                     <ShoppingCart size={18} />
                     {cartCount > 0 && (
                       <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center text-[10px]">
@@ -83,7 +64,7 @@ const Navbar = () => {
                       </span>
                     )}
                   </Link>
-                  <button onClick={toggleNavbar} className="p-2">
+                  <button aria-label="Toggle navigation" aria-expanded={mobileDrawerOpen} onClick={toggleNavbar} className="p-2">
                     {mobileDrawerOpen ? <X size={24} /> : <Menu size={24} />}
                   </button>
                 </div>

@@ -1,9 +1,9 @@
 import { CheckCircle2 } from "lucide-react"
 import { orderingOptions } from "../constants";
 
-const Pricing = () => {
+const OrderingSection = () => {
   return (
-    <div className="mt-20 px-4">
+    <div id="how-to-order" className="mt-20 px-4">
       <h2 className="text-2xl sm:text-5xl lg:text-6xl text-center my-8 tracking-wider">Get Your Farm Fresh Goodness</h2>
       <div className="flex flex-wrap gap-4 sm:gap-6 lg:gap-8 justify-center">
         {orderingOptions.map((option, index) => (
@@ -28,4 +28,4 @@ const Pricing = () => {
   );
 };
 
-export default Pricing
+export default OrderingSection

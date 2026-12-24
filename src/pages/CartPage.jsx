@@ -1,12 +1,45 @@
-import React from 'react';
 import { Trash2, ShoppingCart } from 'lucide-react';
-import { useCart } from '../context/CartContext';
+import { useEffect, useRef, useState } from 'react';
+import { whatsappOrder } from '../services/order';
+import { useCart } from '../context/cart';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { Link } from 'react-router-dom';
 
 const CartPage = () => {
-  const { cartItems, removeFromCart, updateQuantity, getTotalPrice, clearCart } = useCart();
+  const { notice, unavailable, cartItems, checkOrder, removeFromCart, updateQuantity, getTotalPrice, clearCart } = useCart();
+  const [checking, setChecking] = useState(false);
+  const [warning, setWarning] = useState('');
+  const active = useRef(true);
+  useEffect(() => {
+    active.current = true;
+    return () => { active.current = false; };
+  }, []);
+
+  async function order() {
+    setChecking(true);
+    setWarning('');
+    try {
+      const url = whatsappOrder(await checkOrder());
+      if (!active.current) return;
+      if (!url || url !== whatsappOrder(cartItems)) {
+        setWarning('Prices or availability changed. Review your cart before continuing.');
+        return;
+      }
+      window.location.assign(url);
+    } catch {
+      setWarning('Could not confirm current prices. Try again or call the store.');
+    } finally {
+      setChecking(false);
+    }
+  }
+
+  const message = (
+    <div role="status" className="text-amber-300 text-center">
+      {notice && <p>{notice}</p>}
+      {unavailable && <p>Unavailable packs are excluded from your total.</p>}
+    </div>
+  );
 
   if (cartItems.length === 0) {
     return (
@@ -15,6 +48,8 @@ const CartPage = () => {
         <div className="max-w-7xl mx-auto pt-20 px-3 sm:px-6 pb-12 min-h-screen flex flex-col items-center justify-center">
           <ShoppingCart size={64} className="text-neutral-600 mb-4" />
           <h1 className="text-3xl sm:text-4xl font-semibold text-white mb-4">Your Cart is Empty</h1>
+          {message}
+          {warning && <p role="alert">{warning}</p>}
           <p className="text-neutral-400 text-center mb-8 max-w-md">
             Browse our organic products and add them to your cart to place an order.
           </p>
@@ -38,8 +73,9 @@ const CartPage = () => {
       <Navbar />
       <div className="max-w-7xl mx-auto pt-20 px-3 sm:px-6 pb-12">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-wide mb-10 sm:mb-12">Shopping Cart</h1>
+        {message}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <fieldset disabled={checking} className="min-w-0 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-2">
             <div className="space-y-3 sm:space-y-4">
@@ -55,10 +91,10 @@ const CartPage = () => {
                   />
 
                   {/* Product Details */}
-                  <div className="flex-grow min-w-0">
+                  <div className="flex-grow min-w-0 max-w-full [overflow-wrap:anywhere]">
                     <h3 className="text-lg sm:text-xl font-semibold text-green-400 mb-1">{item.productName}</h3>
                     <p className="text-neutral-400 text-xs sm:text-sm mb-2">Pack Size: <span className="text-white font-semibold">{item.size}</span></p>
-                    <p className="text-orange-500 font-bold text-base sm:text-lg mb-3 sm:mb-4">{item.price}</p>
+                    <p className="text-orange-500 font-bold text-base sm:text-lg mb-3 sm:mb-4">₹{item.price}</p>
 
                     {/* Quantity Controls */}
                     <div className="flex items-center gap-2 flex-wrap">
@@ -97,7 +133,7 @@ const CartPage = () => {
                     <div className="text-center">
                       <p className="text-neutral-400 text-xs sm:text-sm">Subtotal:</p>
                       <p className="text-green-400 font-bold text-sm sm:text-lg">
-                        ₹{(parseInt(item.price.replace(/[₹,]/g, '')) * item.quantity).toLocaleString()}
+                        ₹{(item.price * item.quantity).toLocaleString()}
                       </p>
                     </div>
                     <button
@@ -133,7 +169,7 @@ const CartPage = () => {
                 </div>
                 <div className="flex justify-between text-sm sm:text-base text-neutral-300">
                   <span>Number of Products:</span>
-                  <span className="font-semibold">{cartItems.length}</span>
+                  <span className="font-semibold">{new Set(cartItems.map(item => item.productId)).size}</span>
                 </div>
               </div>
 
@@ -145,6 +181,11 @@ const CartPage = () => {
               </div>
 
               <div className="space-y-3">
+                {warning && <p role="alert" className="text-amber-300">{warning}</p>}
+                <button onClick={order} className="w-full bg-green-700 hover:bg-green-600 text-white font-semibold py-3 px-4 rounded-lg disabled:opacity-60">
+                  {checking ? 'Checking prices…' : 'Order via WhatsApp'}
+                </button>
+                <p className="text-sm text-neutral-300">Review and send your order in WhatsApp. Discuss delivery directly with the store.</p>
                 <a
                   href="tel:+917845980054"
                   className="w-full bg-gradient-to-r from-green-500 to-green-700 hover:from-green-600 hover:to-green-800 text-white font-bold py-2 sm:py-3 px-4 rounded-lg text-center block transition-all hover:shadow-lg hover:shadow-green-500/50 text-sm sm:text-base"
@@ -167,7 +208,7 @@ const CartPage = () => {
               </div>
             </div>
           </div>
-        </div>
+        </fieldset>
       </div>
       <Footer />
     </>

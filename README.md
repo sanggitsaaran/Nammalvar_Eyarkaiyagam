@@ -1,216 +1,59 @@
-<div align="center">
-   <img src="src/assets/logo.jpg" alt="Nammalvar Eyarkaiyagam Logo" width="120" style="border-radius:8px; margin-bottom:12px;" />
+# Nammalvar Eyarkaiyagam
 
-# 🌿 Nammalvar Eyarkaiyagam
+[Visit the store](https://nammalvar-eyarkaiyagam.vercel.app/)
 
-### Organic Farm Products | Traditional & Natural Groceries
+Organic farm products in Coimbatore, Tamil Nadu. Customers can call the store or review a prefilled WhatsApp order before sending it. Delivery and payment are arranged directly with the store. Opening WhatsApp preserves the cart.
 
-[![Live Website](https://img.shields.io/badge/🌐_Live_Website-Visit_Now-4CAF50?style=for-the-badge)](https://nammalvar-eyarkaiyagam.vercel.app/)
-[![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-6.0.3-646CFF?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4.17-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+## Store configuration
 
-*A modern e-commerce web platform for organic, traditional farm products based in Coimbatore, Tamil Nadu, India. Named after the legendary natural farming advocate Thiru. Nammalvar, this platform connects customers with authentic, chemical-free farm produce.*
+Copy .env.example to .env.local for local use and configure the same two public variables in Vercel. Keep private credentials out of the frontend. On a new Supabase project, apply the SQL migration once, enable Google login and allow the exact /admin redirect for each site origin. After each family member signs in, use supabase/authorize-editor.sql in the dashboard with their verified Google user ID.
 
-[**🛒 Visit Store**](https://nammalvar-eyarkaiyagam.vercel.app/) · [**📞 Contact Us**](#contact)
+The bilingual /admin page updates availability and pack prices. Supabase overrides take precedence over repository defaults. The cart checks again before opening WhatsApp. If the check fails, customers can retry or call. Without Supabase configuration the site uses the static catalog alone.
 
-</div>
+## Local development
 
----
+Use Node.js 22 and npm. Run these commands from the repository root.
 
-## 📖 About
+~~~sh
+npm ci
+npm run dev
+~~~
 
-**Nammalvar Eyarkaiyagam** is a home business online shopping platform dedicated to providing 100% organic and natural farm products. We offer a wide range of traditional items including cold-pressed oils, ancient rice varieties, natural spices, pulses, herbal health products, and more — all cultivated following sustainable agroecological principles.
+Open the local URL printed by Vite. Before deploying, run the following checks.
 
-Our mission is to preserve India's rich agricultural heritage while promoting healthy, chemical-free living.
+~~~sh
+npm run lint
+npm test
+npm run build
+npm run preview
+~~~
 
----
+The production build goes into `dist/`. Vercel uses vercel.json to serve the React app on direct visits to /products, /cart and /admin. After deployment, reload all three pages and check that adding a product, changing its quantity and refreshing the cart preserves the total.
 
-## ✨ Features
+## Repository guide
 
-| Feature | Description |
-|---------|-------------|
-| 🏠 **Landing Page** | Engaging hero section with business introduction and call-to-action buttons |
-| 📦 **Product Catalog** | Comprehensive product listing page with category-based organization |
-| 🔍 **Advanced Filtering** | Multi-select category filter + availability status filtering (In Stock / Out of Stock) |
-| 🛒 **Shopping Cart** | Full shopping cart with persistent storage, quantity management, and order summary |
-| 💰 **Dynamic Pricing** | Auto-calculated totals, multiple pack size options, real-time price updates |
-| 📝 **Quantity Variants** | Multiple pack sizes per product (500g, 1kg, 2kg) with availability indicators |
-| 💚 **Philosophy Section** | Dedicated section highlighting commitment to purity, tradition, and Nammalvar's principles |
-| ⭐ **Customer Testimonials** | Social proof with authentic customer reviews and experiences |
-| 📍 **Ordering Information** | Multiple ordering options including store visit, phone orders, and community initiatives |
-| 📱 **Mobile Responsive** | Fully optimized for mobile (360px+), tablet, and desktop with proper breakpoints |
-| 🧭 **Smart Navigation** | Sticky navbar with mobile hamburger menu, smooth scrolling, cart badge counter |
-| 🔐 **Security** | Input validation, error handling, localStorage encryption-ready |
-| 🔗 **Social Media Integration** | Links to Facebook and Instagram for community engagement |
+| Location | Contents |
+| --- | --- |
+| src/pages | Product listing and shopping cart |
+| src/App.jsx | Routes and home page layout |
+| src/components | Navigation, home sections, product cards and filters |
+| src/constants/index.jsx | Store content, testimonials, ordering instructions and links |
+| src/constants/products.js | Categories, products, pack sizes and rupee prices |
+| src/context | Cart state, browser storage and useCart hook |
+| src/assets | Farm photos, product photos and avatars |
+| public | Store logo and favicon |
+| tests | Catalog integrity checks |
 
----
+## Updating products
 
-## 🛠️ Tech Stack
+The first available pack is selected by default. Each pack has its own editable price in rupees. Additional sizes were initially priced proportionally to the listed pack, rounded to whole rupees. Check these prices before publishing.
 
-### Frontend
-- **React 18.3.1** — Component-based UI library
-- **React Router DOM 7.6.1** — Client-side routing and navigation
-- **Vite 6.0.3** — Next-generation frontend build tool with HMR
+Keep product IDs stable. Add a pack to the product's packs array for each confirmed selling size, for example { size: "500g", price: 120 }. Set isAvailable to false on a product or available to false on an individual pack to disable ordering. Listed products default to orderable. Confirm stock with the store.
 
-### Styling
-- **Tailwind CSS 3.4.17** — Utility-first CSS framework
-- **PostCSS** — CSS transformations
-- **Autoprefixer** — Automatic vendor prefixing
+Saved carts use current catalog prices. Removing a product or changing a pack size can remove that item from existing carts. Replace placeholderImg with an imported photo when available.
 
-### Icons & Assets
-- **Lucide React** — Beautiful, consistent icon library
+## Contact
 
-### Code Quality
-- **ESLint 9.17** — JavaScript linting
-- **ESLint Plugin React** — React-specific linting rules
-- **ESLint Plugin React Hooks** — Rules of Hooks enforcement
+270, Ranga Konar St, Kattoor Main, Ram Nagar, Coimbatore, Tamil Nadu 641009
 
-### Deployment
-- **Vercel** — Production hosting and deployment
-
----
-
-## 📁 Project Structure
-
-```
-Nammalvar_Eyarkaiyagam/
-├── public/                     # Static assets
-├── src/
-│   ├── assets/
-│   │   ├── products/           # Product images
-│   │   └── profile-pictures/   # Testimonial avatars
-│   ├── components/
-│   │   ├── Navbar.jsx          # Sticky navigation with mobile menu & cart badge
-│   │   ├── HeroSection.jsx     # Landing hero with CTA buttons
-│   │   ├── FeatureSection.jsx  # Why choose us features
-│   │   ├── Workflow.jsx        # Philosophy & commitment section
-│   │   ├── Pricing.jsx         # Ordering options cards
-│   │   ├── Testimonials.jsx    # Customer reviews grid
-│   │   ├── ProductCard.jsx     # Reusable product display card with quantity selector
-│   │   ├── FilterPanel.jsx     # Category & availability filter component
-│   │   └── Footer.jsx          # Contact info & quick links
-│   ├── context/
-│   │   └── CartContext.jsx     # Global cart state management with localStorage
-│   ├── pages/
-│   │   ├── ProductsPage.jsx    # Full product catalog with filtering
-│   │   └── CartPage.jsx        # Shopping cart & checkout
-│   ├── constants/
-│   │   └── index.jsx           # Centralized data & configurations
-│   ├── App.jsx                 # Main app with routing
-│   ├── main.jsx                # React entry point
-│   └── index.css               # Global styles & Tailwind imports
-├── index.html                  # HTML entry point
-├── tailwind.config.js          # Tailwind configuration
-├── vite.config.js              # Vite configuration
-├── postcss.config.js           # PostCSS configuration
-├── eslint.config.js            # ESLint configuration
-└── package.json                # Dependencies & scripts
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** (v18 or higher recommended)
-- **npm** or **yarn** package manager
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/sanggitsaaran/Nammalvar_Eyarkaiyagam.git
-   cd Nammalvar_Eyarkaiyagam
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open in browser**
-   ```
-   http://localhost:5173
-   ```
-
-### Available Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server with hot reload |
-| `npm run build` | Build production-ready bundle |
-| `npm run preview` | Preview production build locally |
-| `npm run lint` | Run ESLint for code quality checks |
-
----
-
-## 🌐 Deployment
-
-This project is deployed on **Vercel** for optimal performance and reliability.
-
-**Live URL:** [https://nammalvar-eyarkaiyagam.vercel.app/](https://nammalvar-eyarkaiyagam.vercel.app/)
-
-### Deploy Your Own
-
-1. Fork this repository
-2. Connect to [Vercel](https://vercel.com)
-3. Import the project
-4. Deploy automatically on every push to `main`
-
----
-
-## 📞 Contact
-
-<div id="contact">
-
-**Nammalvar Eyarkaiyagam**
-
-📍 **Address:** 270, Ranga Konar St, Kattoor Main, Kattoor, Ram Nagar, Coimbatore, Tamil Nadu 641009
-
-📱 **Phone:** +91 78459 80054 / +91 95009 10054
-
-📧 **Email:** nammalvarkovai@gmail.com
-
-🔗 **Social Media:**
-- [Facebook](https://www.facebook.com/share/g/1BVXUpAk3F/)
-- [Instagram](https://www.instagram.com/nammalvar_organic_farming1/)
-
-</div>
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! If you'd like to improve this project:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 🙏 Acknowledgments
-
-- **Thiru. Nammalvar** — The legendary natural farming advocate whose principles inspire our agricultural practices
-- **Lucide Icons** — For the beautiful icon library
-- **Tailwind CSS** — For the excellent utility-first CSS framework
-- **Vercel** — For seamless deployment and hosting
-
----
-
-<div align="center">
-
-**Made with 💚 for organic farming and sustainable living**
-
-*Preserving tradition, promoting health, nurturing nature*
-
-</div>
+[Call +91 78459 80054](tel:+917845980054) or [email the store](mailto:nammalvarkovai@gmail.com).

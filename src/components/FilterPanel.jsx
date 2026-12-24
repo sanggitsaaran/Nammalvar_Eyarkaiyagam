@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { ChevronDown, X } from 'lucide-react';
 
 const FilterPanel = ({ categories, filters, onFilterChange, onResetFilters, isMobile, onClose }) => {
@@ -17,13 +17,13 @@ const FilterPanel = ({ categories, filters, onFilterChange, onResetFilters, isMo
 
   return (
     <div className={`${
-      isMobile 
-        ? 'fixed inset-0 z-50 bg-black/50 overflow-y-auto' 
+      isMobile
+        ? 'fixed inset-0 z-50 bg-black/50 overflow-y-auto'
         : 'relative'
     }`}>
       <div className={`${
-        isMobile 
-          ? 'bg-neutral-900 p-6' 
+        isMobile
+          ? 'bg-neutral-900 p-6'
           : 'bg-neutral-800 rounded-lg border border-neutral-700 p-6 sticky top-20 max-h-screen overflow-y-auto'
       }`}>
         <div className="space-y-6">
@@ -40,8 +40,8 @@ const FilterPanel = ({ categories, filters, onFilterChange, onResetFilters, isMo
                 </button>
               )}
               {onClose && (
-                <button 
-                  onClick={onClose} 
+                <button
+                  onClick={onClose}
                   className="text-white hover:text-red-400 hover:bg-neutral-700 p-1 rounded transition-all flex-shrink-0"
                   title="Close filters"
                   aria-label="Close filter panel"
@@ -83,7 +83,7 @@ const FilterPanel = ({ categories, filters, onFilterChange, onResetFilters, isMo
               <label className="flex items-center cursor-pointer hover:text-green-400 transition">
                 <input
                   type="radio"
-                  name="availability"
+                  name={isMobile ? "mobile-availability" : "availability"}
                   value="all"
                   checked={filters.availability === 'all'}
                   onChange={(e) => handleAvailabilityChange(e.target.value)}
@@ -94,18 +94,18 @@ const FilterPanel = ({ categories, filters, onFilterChange, onResetFilters, isMo
               <label className="flex items-center cursor-pointer hover:text-green-400 transition">
                 <input
                   type="radio"
-                  name="availability"
+                  name={isMobile ? "mobile-availability" : "availability"}
                   value="available"
                   checked={filters.availability === 'available'}
                   onChange={(e) => handleAvailabilityChange(e.target.value)}
                   className="w-4 h-4 cursor-pointer accent-green-600"
                 />
-                <span className="ml-2 text-sm text-neutral-300">In Stock</span>
+                <span className="ml-2 text-sm text-neutral-300">Listed for order</span>
               </label>
               <label className="flex items-center cursor-pointer hover:text-green-400 transition">
                 <input
                   type="radio"
-                  name="availability"
+                  name={isMobile ? "mobile-availability" : "availability"}
                   value="outofstock"
                   checked={filters.availability === 'outofstock'}
                   onChange={(e) => handleAvailabilityChange(e.target.value)}
@@ -137,7 +137,7 @@ const FilterPanel = ({ categories, filters, onFilterChange, onResetFilters, isMo
                 ))}
                 {filters.availability !== 'all' && (
                   <span className="bg-green-600/20 text-green-400 text-xs px-2 py-1 rounded flex items-center gap-1">
-                    {filters.availability === 'available' ? 'In Stock' : 'Out of Stock'}
+                    {filters.availability === 'available' ? 'Listed for order' : 'Out of Stock'}
                     <button
                       onClick={() => onFilterChange({ ...filters, availability: 'all' })}
                       className="hover:text-green-300"
@@ -153,6 +153,15 @@ const FilterPanel = ({ categories, filters, onFilterChange, onResetFilters, isMo
       </div>
     </div>
   );
+};
+
+FilterPanel.propTypes = {
+  categories: PropTypes.arrayOf(PropTypes.string).isRequired,
+  filters: PropTypes.shape({ categories: PropTypes.array.isRequired, availability: PropTypes.string.isRequired }).isRequired,
+  onFilterChange: PropTypes.func.isRequired,
+  onResetFilters: PropTypes.func.isRequired,
+  isMobile: PropTypes.bool,
+  onClose: PropTypes.func,
 };
 
 export default FilterPanel;

@@ -1,5 +1,5 @@
 {
-  "name": "virtualr",
+  "name": "nammalvar-eyarkaiyagam",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,10 +7,13 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "lucide-react": "^0.468.0",
+    "prop-types": "^15.8.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.6.1"

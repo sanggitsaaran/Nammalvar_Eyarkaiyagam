@@ -9,3 +9,6 @@
     font-family: "Poppins", sans-serif;
     color-scheme: dark;
 }
+html {
+    scroll-padding-top: 5rem;
+}

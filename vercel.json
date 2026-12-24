@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/admin", "destination": "/index.html" },
+    {
+      "source": "/products",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cart",
+      "destination": "/index.html"
+    }
+  ]
+}

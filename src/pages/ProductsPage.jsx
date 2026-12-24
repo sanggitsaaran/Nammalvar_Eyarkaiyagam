@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
-import { productsWithQuantities, productCategories } from '../constants'; // Get enriched products with quantities
+import { useCart } from '../context/cart';
+import { useState } from 'react';
+import { productCategories } from '../constants/products';
 import ProductCard from '../components/ProductCard';
 import FilterPanel from '../components/FilterPanel';
-import Navbar from '../components/Navbar'; // Assuming you want the navbar on this page
-import Footer from '../components/Footer';   // Assuming you want the footer
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import { Filter } from 'lucide-react';
 
 const ProductsPage = () => {
+  const { products, notice } = useCart();
   const [filters, setFilters] = useState({
     categories: [],
     availability: 'all',
@@ -15,7 +17,7 @@ const ProductsPage = () => {
 
   // Filter products based on selected filters
   const getFilteredProducts = () => {
-    return productsWithQuantities.filter((product) => {
+    return products.filter((product) => {
       // Category filter
       if (filters.categories.length > 0 && !filters.categories.includes(product.category)) {
         return false;
@@ -71,7 +73,7 @@ const ProductsPage = () => {
               Our Organic Farm Products
             </h1>
             <p className="mt-4 text-xs sm:text-lg text-neutral-500">
-              Browse our range of natural and traditional items. Select your preferred pack size and add to cart!
+              {notice || 'Browse our range of natural and traditional items. Call to confirm availability before ordering.'}
             </p>
           </div>
 
@@ -112,7 +114,7 @@ const ProductsPage = () => {
             </div>
 
             {/* Products Section */}
-            <div className="flex-1 w-full min-w-0">
+            <div className="flex-1 w-full min-w-0 [overflow-wrap:anywhere]">
               {/* Results Count */}
               <div className="mb-6 sm:mb-8 flex justify-between items-center flex-wrap gap-2">
                 <p className="text-xs sm:text-base text-neutral-400">
@@ -143,7 +145,7 @@ const ProductsPage = () => {
                         <h2 className="text-xl sm:text-3xl md:text-4xl font-semibold tracking-wide text-green-400 border-b-2 border-green-600 pb-2 sm:pb-3 mb-6 sm:mb-8">
                           {category}
                         </h2>
-                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-4 lg:gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-4 lg:gap-6">
                           {productsInCategory.map((product) => (
                             <ProductCard key={product.id} product={product} />
                           ))}
